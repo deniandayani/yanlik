@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Digital Signage & TV Display Pelayanan Publik - Kelurahan Cipameungpeuk</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;800;900&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f8fafc;
+        }
+
+        .font-digital {
+            font-family: 'Orbitron', 'Roboto Mono', monospace;
+        }
+
+        /* Container Running Text (Marquee) */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .marquee-content {
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+            will-change: transform;
+            animation: marquee-slide var(--marquee-duration, 25s) linear infinite;
+        }
+
+        .marquee-content.paused {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee-slide {
+            0% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Efek Lampu Glowing LED */
+        .glow-effect {
+            text-shadow: 0 0 12px currentColor, 0 0 24px currentColor;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Image Slide Fade Transition */
+        .slide-fade {
+            transition: opacity 0.8s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-blue-600 selection:text-white">
+
+    <!-- TOP DISPLAY TV SCREEN SECTION -->
+    <header id="display-section" class="relative z-30 transition-all duration-300 shadow-2xl border-b border-white/10 flex flex-col min-h-screen lg:min-h-0 justify-between" style="background-color: #090d16;">
+        
+        <!-- HEADER TOPBAR DISPLAY TV -->
+        <div id="display-topbar" class="max-w-[1920px] w-full mx-auto px-6 py-3.5 flex flex-col sm:flex-row justify-between items-center gap-4 bg-black/40 backdrop-blur-md border-b border-white/10">
+            <!-- Logo & Nama Kantor Instansi -->
+            <div class="flex items-center space-x-4">
+                <div id="logo-icon-container" class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white text-3xl shadow-lg shadow-blue-500/30 shrink-0">
+                    <i id="header-icon-display" class="fa-solid fa-building-columns"></i>
+                </div>
+                <div>
+                    <h1 id="text-instansi" class="text-xl sm:text-2xl font-black tracking-wide text-white uppercase">
+                        PELAYANAN PUBLIK KELURAHAN CIPAMEUNGPEUK
+                    </h1>
+                    <p id="text-sub-instansi" class="text-xs sm:text-sm text-blue-300 font-medium tracking-wider">
+                        Transparan • Akuntabel • Bebas Pungli • Melayani Sepenuh Hati
+                    </p>
+                </div>
+            </div>
+
+            <!-- Jam Digital & Tanggal Realtime -->
+            <div class="flex items-center space-x-6 text-right">
+                <div id="date-display-container" class="hidden sm:block">
+                    <div id="date-day-text" class="text-xs uppercase font-bold tracking-widest text-blue-400">SENIN</div>
+                    <div id="date-full-text" class="text-sm font-semibold text-gray-300">16 November 2026</div>
+                </div>
+                <div class="bg-black/60 border border-white/15 px-5 py-2 rounded-2xl shadow-inner font-digital text-center min-w-[170px]">
+                    <div id="digital-clock" class="text-2xl sm:text-3xl font-extrabold text-amber-400 tracking-wider">
+                        00:00:00
+                    </div>
+                    <div class="text-[10px] text-gray-400 font-sans tracking-widest uppercase mt-0.5">Waktu Indonesia Barat</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN LAYAR TV CONTENT GRID (Presisi Layar TV 32 Inci 16:9) -->
+        <div id="tv-main-canvas" class="max-w-[1920px] w-full mx-auto p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch flex-grow">
+            
+            <!-- KOLOM KIRI: MULTIMEDIA PLAYER (VIDEO / GAMBAR SLIDESHOW) (8/12 GRID) -->
+            <div class="lg:col-span-8 relative bg-slate-950 rounded-2xl overflow-hidden border border-white/10 shadow-2xl group flex items-center justify-center aspect-video min-h-[320px] sm:min-h-[420px]">
+                
+                <!-- CONTAINER UTAMA KONTEN (GAMBAR / VIDEO) -->
+                <div id="media-player-container" class="w-full h-full relative flex items-center justify-center bg-black/90 overflow-hidden">
+                    <!-- Dynamic Media Content Rendered Here -->
+                </div>
+
+                <!-- Indicator Slide Dots -->
+                <div id="carousel-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center space-x-2 z-20 bg-black/60 px-3.5 py-1.5 rounded-full border border-white/10 backdrop-blur-md shadow-lg">
+                    <!-- Dots Rendered Here -->
+                </div>
+
+                <!-- Overlay Category Tag Banner -->
+                <div class="absolute top-4 left-4 z-20 bg-blue-600/90 backdrop-blur-md border border-white/20 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-xl uppercase tracking-wider shadow-lg flex items-center gap-2">
+                    <i class="fa-solid fa-tv text-amber-300"></i>
+                    <span id="media-mode-badge-label"></span>
+                </div>
+            </div>
+
+            <!-- KOLOM KANAN: WIDGET INFORMASI PEJABAT, PETUGAS (FULL VISIBLE), JAM & ALUR LAYANAN (4/12 GRID) -->
+            <div class="lg:col-span-4 flex flex-col justify-between space-y-3">
+                
+                <!-- CARD 1: PEJABAT KASI PELAYANAN PUBLIK -->
+                <div class="bg-gradient-to-r from-blue-950/90 via-slate-900 to-indigo-950/90 p-3 rounded-2xl border border-amber-400/40 shadow-xl flex items-center space-x-3 relative overflow-hidden shrink-0">
+                    <div class="relative shrink-0">
+                        <img id="display-kasi-photo" src="https://ui-avatars.com/api/?name=Kurnia+Kurdiawan&background=f59e0b&color=000&size=150&bold=true" alt="Foto Kasi Pelayanan Publik" class="w-14 h-14 rounded-xl object-cover border-2 border-amber-400 shadow-md bg-slate-800">
+                        <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-slate-900 rounded-full" title="Aktif"></span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <span class="inline-block px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/30 text-[9px] font-extrabold uppercase tracking-wider text-amber-300 mb-0.5">
+                            <i class="fa-solid fa-user-tie mr-1"></i> <span id="display-kasi-role">Kasi Pelayanan Publik</span>
+                        </span>
+                        <h3 id="display-kasi-name" class="text-xs sm:text-sm font-black text-white uppercase tracking-wide truncate">
+                            KURNIA KURDIAWAN, SE
+                        </h3>
+                        <p class="text-[10px] text-blue-300 truncate">Penanggung Jawab Pelayanan</p>
+                    </div>
+                </div>
+
+                <!-- CARD 2: PETUGAS PELAYANAN LOKET -->
+                <div class="bg-slate-900/95 p-3 rounded-2xl border border-blue-500/30 shadow-xl flex flex-col shrink-0">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-1.5 mb-2">
+                        <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-blue-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-id-badge text-amber-400"></i> Petugas Pelayanan Hari Ini
+                        </h3>
+                        <span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded text-[9px] font-bold uppercase">
+                            Siap Melayani
+                        </span>
+                    </div>
+
+                    <div id="display-staff-grid" class="grid grid-cols-2 gap-2 max-h-[220px] overflow-y-auto pr-0.5">
+                        <!-- Rendered via JavaScript -->
+                    </div>
+                </div>
+
+                <!-- CARD 3: JAM OPERASIONAL -->
+                <div class="bg-gradient-to-br from-slate-900 to-blue-950 p-3 rounded-2xl border border-blue-500/30 shadow-xl flex items-center space-x-3 shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/30 text-amber-400 flex items-center justify-center text-base shrink-0">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Jam Layanan Loket</h3>
+                        <p class="text-xs font-extrabold text-white mt-0.5">Senin - Kamis: 07.30 - 16.00 WIB</p>
+                        <p class="text-xs font-extrabold text-white mt-0.5">Jumat: 07.30 - 16.30 WIB</p>
+                    </div>
+                </div>
+
+                <!-- CARD 4: ALUR PELAYANAN RINGKAS -->
+                <div class="bg-slate-900/90 p-3 rounded-2xl border border-white/10 shadow-xl flex-grow flex flex-col justify-center space-y-1.5">
+                    <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-blue-400 flex items-center gap-2">
+                        <i class="fa-solid fa-route"></i> Alur Layanan Masyarakat
+                    </h3>
+                    <div class="space-y-1 text-[11px]">
+                        <div class="flex items-center space-x-2 p-1.5 rounded-lg bg-slate-800/60 border border-slate-700/60">
+                            <span class="w-4 h-4 rounded bg-blue-600 text-white font-bold flex items-center justify-center text-[9px] shrink-0">1</span>
+                            <span class="text-gray-200">Membawa Pengantar RT / RW</span>
+                        </div>
+                        <div class="flex items-center space-x-2 p-1.5 rounded-lg bg-slate-800/60 border border-slate-700/60">
+                            <span class="w-4 h-4 rounded bg-blue-600 text-white font-bold flex items-center justify-center text-[9px] shrink-0">2</span>
+                            <span class="text-gray-200">Siapkan KTP/KK & Berkas Asli</span>
+                        </div>
+                        <div class="flex items-center space-x-2 p-1.5 rounded-lg bg-slate-800/60 border border-slate-700/60">
+                            <span class="w-4 h-4 rounded bg-emerald-600 text-white font-bold flex items-center justify-center text-[9px] shrink-0">3</span>
+                            <span class="text-gray-200">Menuju Loket saat Dipanggil</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 5: STATUS BEBAS PUNGLI -->
+                <div class="bg-emerald-950/40 px-3 py-2 rounded-xl border border-emerald-500/30 flex items-center justify-between shrink-0">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-shield-halved text-lg text-emerald-400"></i>
+                        <div>
+                            <h4 class="text-[10px] font-bold text-white uppercase">Zona Integritas WBK</h4>
+                            <p class="text-[9px] text-emerald-300">100% Bebas Pungli & Gratifikasi</p>
+                        </div>
+                    </div>
+                    <span class="px-2 py-0.5 bg-emerald-500 text-black text-[9px] font-black rounded uppercase">Gratis</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- RUNNING TEXT BANNER FOOTER DISPLAY TV -->
+        <div id="marquee-banner-wrapper" class="py-3 px-4 overflow-hidden relative border-t border-b border-white/10 flex items-center bg-black/60 w-full">
+            <div class="absolute left-0 top-0 bottom-0 z-20 bg-gradient-to-r from-black via-black/95 to-transparent pr-8 pl-6 flex items-center">
+                <span id="display-badge-static" class="px-3.5 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider bg-blue-600 text-white shadow-lg flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                    <i class="fa-solid fa-bullhorn"></i> PENGUMUMAN
+                </span>
+            </div>
+
+            <div class="marquee-container pl-44">
+                <div id="marquee-track" class="marquee-content font-bold tracking-wide"></div>
+            </div>
+
+            <div class="absolute right-0 top-0 bottom-0 z-20 w-16 bg-gradient-to-l from-black/80 to-transparent pointer-events-none"></div>
+        </div>
+
+        <!-- BANNER FOTO KANTOR KELURAHAN CIPAMEUNGPEUK (DI BAWAH RUNNING TEXT) -->
+        <div id="kelurahan-office-banner" class="w-full bg-slate-950 border-b border-white/10 px-4 py-2 flex items-center justify-between gap-4 overflow-hidden relative shadow-inner">
+            <div class="flex items-center space-x-3 shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/30 text-blue-400 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-landmark"></i>
+                </div>
+                <div>
+                    <h4 class="text-xs font-black text-white uppercase tracking-wider">Kantor Kelurahan Cipameungpeuk</h4>
+                    <p class="text-[10px] text-blue-300">Kecamatan Sumedang Selatan, Kabupaten Sumedang</p>
+                    <p class="text-[10px] text-blue-300">Jalan Pager Betis no 44</p>
+                </div>
+            </div>
+
+
+        <!-- BAR AKSES KONTROL DEKAT TV -->
+        <div id="tv-controls-bar" class="bg-slate-950 border-t border-white/10 px-6 py-2.5 flex flex-wrap justify-between items-center gap-2 text-xs no-print w-full">
+            <div class="flex items-center space-x-3 text-gray-400">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Samsung TV Auto-Sync Connected
+                </span>
+                <span id="admin-session-indicator" class="text-gray-400"></span>
+            </div>
+            
+            <div class="flex items-center flex-wrap gap-2">
+                <div class="flex items-center space-x-1">
+                    <input type="text" id="quick-nama-surat" placeholder="Nama surat selesai..." class="bg-slate-800 border border-slate-700 text-white text-xs px-2.5 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 w-36 sm:w-44">
+                    <button onclick="triggerQuickPanggilSurat()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-semibold shadow transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-volume-high"></i> Selesai
+                    </button>
+                </div>
+
+                <div class="flex items-center space-x-1">
+                    <input type="text" id="quick-nama-berkas" placeholder="Nama berkas kurang..." class="bg-slate-800 border border-slate-700 text-white text-xs px-2.5 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 w-36 sm:w-44">
+                    <button onclick="triggerQuickPanggilBerkas()" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white rounded-lg font-semibold shadow transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Berkas Kurang
+                    </button>
+                </div>
+                
+                <button id="btn-admin-access" onclick="handleAdminButtonClick()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-gray-200 border border-slate-700 rounded-lg font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-user-gear"></i> <span id="admin-btn-label">Login Admin</span>
+                </button>
+
+                <button onclick="toggleFullscreenTV()" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg font-semibold shadow transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-expand"></i> Fullscreen
+                </button>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- MAIN KONTROL PANEL ADMIN -->
+    <main id="control-panel" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow space-y-8">
+        
+        <div class="bg-gradient-to-r from-blue-900/60 to-indigo-900/60 rounded-2xl p-6 border border-blue-500/30 shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <span class="px-2.5 py-1 bg-blue-500/20 text-blue-300 border border-blue-500/40 rounded-md text-[11px] font-bold uppercase tracking-wider">
+                    Panel Pengontrol Terpusat
+                </span>
+                <h2 class="text-2xl font-black text-white flex items-center gap-2 mt-1">
+                    <i class="fa-solid fa-sliders text-blue-400"></i> Admin Dashboard Digital Signage TV
+                </h2>
+                <p class="text-xs text-gray-300 mt-1">Kelola pengumuman, penambahan petugas baru, foto pejabat, video, musik latar, dan tema TV secara real-time.</p>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <button onclick="logoutAdmin()" class="px-4 py-2 bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white border border-red-500/30 text-xs font-semibold rounded-xl transition flex items-center gap-2">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout Admin
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <div class="lg:col-span-7 space-y-6">
+                
+                <!-- TAB SWITCHER -->
+                <div class="flex border-b border-slate-800 space-x-3 overflow-x-auto">
+                    <button id="tab-btn-text" onclick="switchAdminTab('text')" class="py-2.5 px-3.5 font-bold text-sm border-b-2 border-blue-500 text-blue-400 flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-bullhorn"></i> Running Text
+                    </button>
+                    <button id="tab-btn-staff" onclick="switchAdminTab('staff')" class="py-2.5 px-3.5 font-bold text-sm border-b-2 border-transparent text-gray-400 hover:text-white flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-users"></i> Pejabat & Petugas
+                    </button>
+                    <button id="tab-btn-media" onclick="switchAdminTab('media')" class="py-2.5 px-3.5 font-bold text-sm border-b-2 border-transparent text-gray-400 hover:text-white flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-photo-film"></i> Video & Foto TV
+                    </button>
+                    <button id="tab-btn-music" onclick="switchAdminTab('music')" class="py-2.5 px-3.5 font-bold text-sm border-b-2 border-transparent text-gray-400 hover:text-white flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-music"></i> Musik Latar (BGM)
+                    </button>
+                    <button id="tab-btn-account" onclick="switchAdminTab('account')" class="py-2.5 px-3.5 font-bold text-sm border-b-2 border-transparent text-gray-400 hover:text-white flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-key"></i> Akun Admin
+                    </button>
+                </div>
+
+                <!-- TAB CONTENT: RUNNING TEXT -->
+                <div id="tab-content-text" class="space-y-6">
+                    <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 shadow-xl space-y-4">
+                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-plus-circle text-emerald-400"></i> Tambah Teks Running Baru
+                        </h3>
+                        
+                        <form onsubmit="handleAddNewMessage(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-400 mb-1">Kategori Badge</label>
+                                    <select id="input-category" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <option value="INFO">INFORMASI</option>
+                                        <option value="HIMBAUAN">HIMBAUAN</option>
+                                        <option value="PENTING">PENTING</option>
+                                        <option value="JAM LAYANAN">JAM LAYANAN</option>
+                                        <option value="BEBAS PUNGLI">BEBAS PUNGLI</option>
+                                    </select>
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-medium text-gray-400 mb-1">Preset Teks Layanan (Opsional)</label>
+                                    <select onchange="applyPresetMessage(this.value)" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs font-medium text-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <option value="">-- Pilih Contoh Teks Siap Pakai --</option>
+                                        <option value="PRESET_1">Jam Pelayanan: Senin - Jumat 08.00 - 15.00 WIB</option>
+                                        <option value="PRESET_2">Seluruh Pelayanan Publik GRATIS & Bebas Pungutan Liar (Pungli)</option>
+                                        <option value="PRESET_3">Harap Siapkan Berkas Identitas Diri (KTP/KK) Sebelum Menuju Loket</option>
+                                        <option value="PRESET_4">Gunakan Masker & Jaga Ketertiban di Ruang Tunggu Pelayanan</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-1">Isi Pesan Teks</label>
+                                <textarea id="input-message-text" rows="2" placeholder="Tuliskan pesan running text di sini..." required
+                                    class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+
+                            <div class="flex justify-between items-center pt-1">
+                                <label class="flex items-center space-x-2 text-xs text-gray-300 cursor-pointer">
+                                    <input type="checkbox" id="input-play-bell" class="rounded bg-slate-800 border-slate-700 text-blue-600 focus:ring-blue-500" checked>
+                                    <span>Bunyikan Bel Notifikasi di TV</span>
+                                </label>
+
+                                <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs rounded-xl shadow-lg transition flex items-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i> Tambah & Sync ke TV
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 shadow-xl space-y-4">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-list-check text-blue-400"></i> Daftar Teks Running Aktif
+                            </h3>
+                            <span id="message-count-badge" class="px-2.5 py-1 bg-slate-800 text-blue-400 rounded-full text-xs font-bold border border-slate-700">
+                                0 Teks
+                            </span>
+                        </div>
+                        <div id="messages-list-container" class="space-y-3 max-h-[350px] overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+
+                <!-- TAB CONTENT: PEJABAT & PETUGAS -->
+                <div id="tab-content-staff" class="hidden space-y-6">
+                    <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 shadow-xl space-y-6">
+                        <div class="border-b border-slate-800 pb-3 flex justify-between items-center">
+                            <div>
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-users-gear text-amber-400"></i> Kelola Pejabat & Petugas Pelayanan
+                                </h3>
+                                <p class="text-xs text-gray-400 mt-1">Ubah data utama atau tambah petugas pelayanan baru ke layar TV.</p>
+                            </div>
+                            <button type="button" onclick="resetToPatentedStaff()" class="px-3 py-1.5 bg-amber-600/20 hover:bg-amber-600 text-amber-300 hover:text-white border border-amber-500/30 text-xs font-semibold rounded-xl transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate"></i> Reset Default Utama
+                            </button>
+                        </div>
+
+                        <!-- KASI PELAYANAN PUBLIK -->
+                        <div class="bg-slate-800/60 p-4 rounded-xl border border-amber-500/30 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">
+                                    <i class="fa-solid fa-user-tie mr-1"></i> Kasi Pelayanan Publik
+                                </span>
+                                <span class="text-[10px] px-2 py-0.5 bg-amber-500/20 text-amber-300 rounded">Pejabat Utama</span>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row items-center gap-4">
+                                <img id="admin-preview-kasi" src="" alt="Preview Kasi" class="w-20 h-20 rounded-xl object-cover border-2 border-amber-400 shrink-0 bg-slate-900">
+                                <div class="w-full space-y-3">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <div>
+                                            <label class="block text-[11px] text-gray-400 mb-1">Nama Pejabat & Gelar</label>
+                                            <input type="text" id="input-kasi-name" oninput="updateStaffData()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white font-semibold">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] text-gray-400 mb-1">Jabatan</label>
+                                            <input type="text" id="input-kasi-role" oninput="updateStaffData()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-amber-300">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] text-gray-400 mb-1">Upload Foto Pejabat</label>
+                                        <input type="file" accept="image/*" onchange="handleStaffPhotoUpload(event, 'kasi')" class="w-full text-xs text-gray-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-600 file:text-white hover:file:bg-amber-500 cursor-pointer">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PETUGAS UTAMA 1 (HADI MARJUKI) -->
+                        <div class="bg-slate-800/60 p-4 rounded-xl border border-blue-500/30 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-blue-400">
+                                    <i class="fa-solid fa-user-check mr-1"></i> Petugas Pelayanan 1 (Loket 1)
+                                </span>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row items-center gap-4">
+                                <img id="admin-preview-petugas1" src="" alt="Preview Petugas 1" class="w-20 h-20 rounded-full object-cover border-2 border-blue-400 shrink-0 bg-slate-900">
+                                <div class="w-full space-y-3">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <div>
+                                            <label class="block text-[11px] text-gray-400 mb-1">Nama Petugas 1</label>
+                                            <input type="text" id="input-petugas1-name" oninput="updateStaffData()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white font-semibold">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] text-gray-400 mb-1">Keterangan / Posisi</label>
+                                            <input type="text" id="input-petugas1-role" oninput="updateStaffData()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-blue-300">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] text-gray-400 mb-1">Upload Foto Petugas 1</label>
+                                        <input type="file" accept="image/*" onchange="handleStaffPhotoUpload(event, 'petugas1')" class="w-full text-xs text-gray-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-500 cursor-pointer">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PETUGAS UTAMA 2 (GALIH GILANG JULIAN) -->
+                        <div class="bg-slate-800/60 p-4 rounded-xl border border-emerald-500/30 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">
+                                    <i class="fa-solid fa-user-check mr-1"></i> Petugas Pelayanan 2 (Loket 2)
+                                </span>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row items-center gap-4">
+                                <img id="admin-preview-petugas2" src="" alt="Preview Petugas 2" class="w-20 h-20 rounded-full object-cover border-2 border-emerald-400 shrink-0 bg-slate-900">
+                                <div class="w-full space-y-3">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <div>
+                                            <label class="block text-[11px] text-gray-400 mb-1">Nama Petugas 2</label>
+                                            <input type="text" id="input-petugas2-name" oninput="updateStaffData()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white font-semibold">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] text-gray-400 mb-1">Keterangan / Posisi</label>
+                                            <input type="text" id="input-petugas2-role" oninput="updateStaffData()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-emerald-300">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] text-gray-400 mb-1">Upload Foto Petugas 2</label>
+                                        <input type="file" accept="image/*" onchange="handleStaffPhotoUpload(event, 'petugas2')" class="w-full text-xs text-gray-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-600 file:text-white hover:file:bg-emerald-500 cursor-pointer">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SECTION TAMBAH PETUGAS BARU -->
+                        <div class="pt-4 border-t border-slate-800 space-y-4">
+                            <div class="flex justify-between items-center">
+                                <h4 class="text-xs font-bold text-indigo-300 uppercase tracking-wider">
+                                    <i class="fa-solid fa-user-plus mr-1"></i> Daftar Petugas Tambahan
+                                </h4>
+                            </div>
+
+                            <form onsubmit="handleAddNewExtraStaff(event)" class="bg-slate-800/40 p-4 rounded-xl border border-slate-700/60 space-y-3">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    <div>
+                                        <label class="block text-[11px] text-gray-400 mb-1">Nama Petugas Baru</label>
+                                        <input type="text" id="input-extra-name" placeholder="Nama lengkap & gelar..." required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] text-gray-400 mb-1">Posisi / Loket / Peran</label>
+                                        <input type="text" id="input-extra-role" placeholder="Contoh: Loket 3 / Verifikator" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-indigo-300">
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between pt-1">
+                                    <span class="text-[10px] text-gray-400">Foto otomatis dibuat dari inisial nama.</span>
+                                    <button type="submit" class="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs rounded-xl transition flex items-center gap-1.5">
+                                        <i class="fa-solid fa-plus"></i> Tambah Petugas
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div id="extra-staff-list-container" class="space-y-2"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- TAB CONTENT: VIDEO & FOTO TV -->
+                <div id="tab-content-media" class="hidden space-y-6">
+                    <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 shadow-xl space-y-5">
+                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-photo-film text-indigo-400"></i> Pilih Mode Tampilan Utama TV
+                        </h3>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="setMediaMode('image')" id="btn-mode-image" class="p-3.5 rounded-xl border font-bold text-xs flex items-center justify-center gap-2 transition bg-blue-600 text-white border-blue-500 shadow-lg">
+                                <i class="fa-solid fa-images"></i> Mode Slide Gambar
+                            </button>
+                            <button onclick="setMediaMode('video')" id="btn-mode-video" class="p-3.5 rounded-xl border font-bold text-xs flex items-center justify-center gap-2 transition bg-slate-800 text-gray-300 border-slate-700">
+                                <i class="fa-solid fa-video"></i> Mode Putar Video (`video_1.mp4`)
+                            </button>
+                        </div>
+
+                        <div id="video-settings-box" class="hidden space-y-4 pt-3 border-t border-slate-800">
+                            <h4 class="text-xs font-bold text-indigo-300 uppercase tracking-wider">Pengaturan Sumber Video TV</h4>
+                            
+                            <div class="space-y-2 bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+                                <label class="block text-xs font-bold text-blue-300">Gunakan File Video Unggahan (`video_1.mp4`)</label>
+                                <button onclick="setVideoSourceFile('video_1.mp4')" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-xl transition flex items-center gap-2">
+                                    <i class="fa-solid fa-play"></i> Gunakan `video_1.mp4` sebagai Video Utama TV
+                                </button>
+                            </div>
+
+                            <form onsubmit="handleVideoUrlSubmit(event)" class="space-y-2 bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+                                <label class="block text-xs font-bold text-blue-300">Atau Link URL / File Lain</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="video-url-input" placeholder="https://... atau video_1.mp4"
+                                        class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs rounded-xl transition shrink-0">
+                                        Pasang Video
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div id="image-settings-box" class="space-y-4 pt-3 border-t border-slate-800">
+                            <div class="flex items-center justify-between">
+                                <h4 class="text-xs font-bold text-indigo-300 uppercase tracking-wider">Daftar Foto Slide TV</h4>
+                                <select id="image-fit-mode" onchange="changeImageFitMode(this.value)" class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white font-semibold">
+                                    <option value="object-contain" selected>Tampil Utuh (Full Sempurna)</option>
+                                    <option value="object-cover">Cover (Memenuhi Layar)</option>
+                                </select>
+                            </div>
+
+                            <div class="space-y-2 bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+                                <label class="block text-xs font-bold text-blue-300">Upload File Gambar</label>
+                                <input type="file" id="image-file-input" accept="image/*" onchange="handleFileUpload(event)"
+                                    class="w-full text-xs text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-500 cursor-pointer">
+                            </div>
+
+                            <form onsubmit="handleAddImageUrl(event)" class="flex gap-2">
+                                <input type="url" id="image-url-input" placeholder="Atau masukkan URL Link Gambar..."
+                                    class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs rounded-xl transition shrink-0">
+                                    Tambah URL
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div id="image-list-card" class="bg-slate-900 rounded-2xl p-6 border border-slate-800 shadow-xl space-y-4">
+                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-images text-indigo-400"></i> Kelola Foto Slide TV
+                        </h3>
+                        <div id="image-slides-list" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
+                    </div>
+                </div>
+
+                <!-- TAB CONTENT: MUSIK LATAR (BGM) -->
+                <div id="tab-content-music" class="hidden space-y-6">
+                    <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 shadow-xl space-y-5">
+                        <div class="border-b border-slate-800 pb-3 flex justify-between items-center">
+                            <div>
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-music text-amber-400"></i> Pengaturan Musik Latar Belakang (BGM)
+                                </h3>
+                                <p class="text-xs text-gray-400 mt-1">Menggunakan audio dari file <strong>`video_1.mp4`</strong> sebagai musik latar ruang tunggu.</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="toggleBGMPlay()" id="btn-bgm-toggle" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-play" id="bgm-play-icon"></i> <span id="bgm-play-text">Putar Musik</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-2">Pilih Sumber Audio BGM</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <button onclick="selectBGMTrack('video1')" id="bgm-track-video1" class="p-3 rounded-xl border border-amber-500 bg-amber-600/20 text-left transition">
+                                        <div class="text-xs font-bold text-white flex items-center gap-2"><i class="fa-solid fa-file-video text-amber-400"></i> Audio `video_1.mp4`</div>
+                                        <div class="text-[10px] text-gray-300 mt-1">Musik latar utama</div>
+                                    </button>
+                                    <button onclick="selectBGMTrack('lofi')" id="bgm-track-lofi" class="p-3 rounded-xl border border-slate-700 bg-slate-800 text-left transition">
+                                        <div class="text-xs font-bold text-white flex items-center gap-2"><i class="fa-solid fa-compact-disc text-blue-400"></i> Lofi Instrumental</div>
+                                        <div class="text-[10px] text-gray-400 mt-1">Musik santai alternatif</div>
+                                    </button>
+                                    <button onclick="selectBGMTrack('classic')" id="bgm-track-classic" class="p-3 rounded-xl border border-slate-700 bg-slate-800 text-left transition">
+                                        <div class="text-xs font-bold text-white flex items-center gap-2"><i class="fa-solid fa-compact-disc text-amber-400"></i> Piano Klasik</div>
+                                        <div class="text-[10px] text-gray-400 mt-1">Suasana formal & elegan</div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="block text-xs font-medium text-gray-400">Atau Masukkan URL / Path Audio Kustom</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="bgm-custom-url" placeholder="video_1.mp4 atau https://..."
+                                        class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <button onclick="applyCustomBGM()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs rounded-xl transition shrink-0">
+                                        Terapkan Musik
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 border-t border-slate-800">
+                                <div class="flex justify-between text-xs font-semibold text-gray-300 mb-2">
+                                    <span>Volume Musik Latar</span>
+                                    <span id="bgm-volume-label" class="text-amber-400 font-bold">40%</span>
+                                </div>
+                                <input type="range" id="bgm-volume-slider" min="0" max="100" step="5" value="40" oninput="changeBGMVolume(this.value)"
+                                    class="w-full accent-amber-500 bg-slate-800 rounded-lg cursor-pointer h-2">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB CONTENT: AKUN ADMIN -->
+                <div id="tab-content-account" class="hidden space-y-6">
+                    <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 shadow-xl space-y-5">
+                        <div class="border-b border-slate-800 pb-3">
+                            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-user-shield text-amber-400"></i> Pengaturan Password Admin
+                            </h3>
+                            <p class="text-xs text-gray-400 mt-1">Ubah username dan password login admin.</p>
+                        </div>
+
+                        <form onsubmit="handleUpdateAdminCredentials(event)" class="space-y-4 max-w-md">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-1">Username Admin Baru</label>
+                                <input type="text" id="change-username" required
+                                    class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-1">Password Baru</label>
+                                <input type="password" id="change-password" minlength="4" placeholder="Ketik password baru..." required
+                                    class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-1">Konfirmasi Password Baru</label>
+                                <input type="password" id="change-password-confirm" minlength="4" placeholder="Ulangi password baru..." required
+                                    class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+
+                            <div id="change-account-msg" class="hidden text-xs py-2 px-3 rounded-lg text-center"></div>
+
+                            <button type="submit" class="w-full py-2.5 bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs rounded-xl transition shadow-lg flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-floppy-disk"></i> Simpan Kredensial Baru
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- KOLOM KANAN: PENGATURAN DISPLAY TV, WAKTU & WARNA -->
+            <div class="lg:col-span-5 space-y-6">
+                
+                <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 shadow-xl space-y-5">
+                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-gauge-high text-amber-400"></i> Kecepatan & Durasi Slide
+                    </h3>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold text-gray-300 mb-2">
+                            <span>Kecepatan Jalan Teks</span>
+                            <span id="speed-label" class="text-amber-400 font-bold">25 Detik</span>
+                        </div>
+                        <input type="range" id="speed-range-slider" min="5" max="60" step="5" value="25" oninput="changeMarqueeSpeed(this.value)"
+                            class="w-full accent-amber-500 bg-slate-800 rounded-lg cursor-pointer h-2">
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-800">
+                        <div class="flex justify-between text-xs font-semibold text-gray-300 mb-2">
+                            <span>Durasi Berganti Gambar Slide</span>
+                            <span id="carousel-interval-label" class="text-indigo-400 font-bold">6 Detik</span>
+                        </div>
+                        <input type="range" id="carousel-interval-slider" min="3" max="20" step="1" value="6" oninput="changeCarouselInterval(this.value)"
+                            class="w-full accent-indigo-500 bg-slate-800 rounded-lg cursor-pointer h-2">
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 shadow-xl space-y-4">
+                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-palette text-indigo-400"></i> Tema Display TV
+                    </h3>
+
+                    <div>
+                        <label class="block text-xs font-medium text-gray-400 mb-2">Warna Latar Display (Background)</label>
+                        <div class="grid grid-cols-5 gap-2">
+                            <button onclick="setBgColor('#090d16')" class="h-8 rounded-xl bg-[#090d16] border-2 border-blue-500 hover:scale-105 transition shadow"></button>
+                            <button onclick="setBgColor('#000000')" class="h-8 rounded-xl bg-black border border-white/20 hover:scale-105 transition shadow"></button>
+                            <button onclick="setBgColor('#1e1b4b')" class="h-8 rounded-xl bg-[#1e1b4b] border border-white/20 hover:scale-105 transition shadow"></button>
+                            <button onclick="setBgColor('#064e3b')" class="h-8 rounded-xl bg-[#064e3b] border border-white/20 hover:scale-105 transition shadow"></button>
+                            <button onclick="setBgColor('#7f1d1d')" class="h-8 rounded-xl bg-[#7f1d1d] border border-white/20 hover:scale-105 transition shadow"></button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Warna Teks</label>
+                            <input type="color" id="text-color-picker" value="#ffffff" onchange="setTextColor(this.value)"
+                                class="w-full h-9 bg-slate-800 border border-slate-700 rounded-xl cursor-pointer p-1">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Ukuran Teks</label>
+                            <select id="text-size-select" onchange="setTextSize(this.value)" class="w-full h-9 bg-slate-800 border border-slate-700 rounded-xl px-2 text-xs font-semibold text-white">
+                                <option value="text-base sm:text-lg">Normal</option>
+                                <option value="text-lg sm:text-2xl" selected>Besar (TV)</option>
+                                <option value="text-2xl sm:text-4xl">Sangat Besar</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 shadow-xl space-y-3">
+                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square text-cyan-400"></i> Identitas Instansi
+                    </h3>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Nama Instansi / Kantor</label>
+                            <input type="text" id="input-instansi-name" value="PELAYANAN PUBLIK KELURAHAN CIPAMEUNGPEUK" oninput="updateInstansiHeader()"
+                                class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-xs text-white font-semibold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Sub-Judul / Slogan</label>
+                            <input type="text" id="input-instansi-sub" value="Transparan • Akuntabel • Bebas Pungli • Melayani Sepenuh Hati" oninput="updateInstansiHeader()"
+                                class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-xs text-blue-300">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- MODAL LOGIN ADMIN -->
+    <div id="login-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5">
+            <div class="text-center space-y-2">
+                <div class="w-14 h-14 bg-blue-600/20 text-blue-400 border border-blue-500/30 rounded-2xl flex items-center justify-center mx-auto text-2xl">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white">Login Admin Signage</h3>
+                <p class="text-xs text-gray-400">Masukkan kredensial admin untuk membuka Panel Pengatur TV.</p>
+            </div>
+
+            <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-gray-400 mb-1">Username</label>
+                    <input type="text" id="login-username" value="admin" required
+                        class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-400 mb-1">Password</label>
+                    <input type="password" id="login-password" value="admin123" required
+                        class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div id="login-error-msg" class="hidden text-xs text-red-400 text-center font-medium bg-red-950/50 p-2 rounded-lg border border-red-500/20">
+                    Username atau password salah!
+                </div>
+
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeLoginModal()" class="w-1/2 py-2.5 bg-slate-800 hover:bg-slate-700 text-gray-300 text-xs font-semibold rounded-xl transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="w-1/2 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-xl transition shadow-lg">
+                        Masuk Admin
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- AUDIO ELEMENT BGM -->
+    <audio id="bgm-audio-player" loop></audio>
+
+    <!-- FOOTER -->
+    <footer id="main-footer" class="bg-slate-950 border-t border-slate-900 py-4 text-center text-xs text-gray-500 no-print">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>© 2026 <strong>Digital Signage Pelayanan Publik TV System</strong>. Disinkronkan secara Real-time.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT LOGIKA APLIKASI -->
+    <script>
+        // --- REALTIME SYNC BROADCAST CHANNEL ---
+        const syncChannel = window.BroadcastChannel ? new BroadcastChannel('tv_signage_sync') : null;
+
+        // --- DATA PATEN / DEFAULT PEJABAT & PETUGAS ---
+        const PATENTED_STAFF_DEFAULT = {
+            kasiName: "KURNIA KURDIAWAN, SE",
+            kasiRole: "Kasi Pelayanan Publik",
+            kasiPhoto: "https://ui-avatars.com/api/?name=Kurnia+Kurdiawan&background=f59e0b&color=000&size=200&bold=true",
+            petugas1Name: "HADI MARJUKI",
+            petugas1Role: "Petugas Pelayanan",
+            petugas1Photo: "https://ui-avatars.com/api/?name=Hadi+Marjuki&background=2563eb&color=fff&size=200&bold=true",
+            petugas2Name: "GALIH GILANG JULIAN",
+            petugas2Role: "Petugas Pelayanan",
+            petugas2Photo: "https://ui-avatars.com/api/?name=Galih+Gilang+Julian&background=059669&color=fff&size=200&bold=true"
+        };
+
+        // --- INITIAL STATE ---
+        let state = {
+            isAdminLoggedIn: false,
+            adminUser: "admin",
+            adminPass: "admin123",
+            mediaMode: "image",
+            videoUrl: "video_1.mp4",
+            imageFitMode: "object-contain",
+            instansiName: "PELAYANAN PUBLIK KELURAHAN CIPAMEUNGPEUK",
+            instansiSub: "Transparan • Akuntabel • Bebas Pungli • Melayani Sepenuh Hati",
+            speedSec: 25,
+            carouselIntervalSec: 6,
+            bgColor: "#090d16",
+            textColor: "#ffffff",
+            textSizeClass: "text-lg sm:text-2xl",
+            bgmPlaying: false,
+            bgmTrack: "video1",
+            bgmCustomUrl: "video_1.mp4",
+            bgmVolume: 40,
+            staff: { ...PATENTED_STAFF_DEFAULT },
+            extraStaff: [
+                { id: 1, name: "SITI AISYAH, S.Sos", role: "Loket 3 / Verifikasi", photo: "https://ui-avatars.com/api/?name=Siti+Aisyah&background=7c3aed&color=fff&size=200&bold=true" }
+            ],
+            messages: [
+                { id: 1, category: "JAM LAYANAN", text: "Jam Pelayanan Kantor: Senin - Jumat Pukul 07.30 s/d 16.00 WIB. Istirahat Pukul 12.00 - 13.00 WIB.", active: true },
+                { id: 2, category: "BEBAS PUNGLI", text: "Seluruh Pelayanan Publik GRATIS & Bebas dari Pungutan Liar (Pungli) maupun Gratifikasi.", active: true },
+                { id: 3, category: "HIMBAUAN", text: "Harap menyiapkan dokumen berkas persyaratan asli & fotokopi sebelum mengambil nomor antrean.", active: true }
+            ],
+            images: [
+                { id: 1, url: "https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1200&q=80", title: "Gedung Pelayanan Publik" },
+                { id: 2, url: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80", title: "Sosialisasi Layanan Digital" }
+            ],
+            currentImageIndex: 0
+        };
+
+        let carouselTimer = null;
+
+        const PRESET_MESSAGES = {
+            "PRESET_1": { cat: "JAM LAYANAN", text: "Jam Pelayanan: Senin s/d Jumat Pukul 07.30 - 16.00 WIB. Pelayanan Sabtu/Minggu Libur." },
+            "PRESET_2": { cat: "BEBAS PUNGLI", text: "Seluruh Pelayanan Publik GRATIS & Bebas Pungutan Liar (Pungli). Laporkan jika ada pelanggaran!" },
+            "PRESET_3": { cat: "INFO", text: "Harap Siapkan Berkas Identitas Diri (KTP/KK) & Dokumen Pendukung Sebelum Menuju Loket." },
+            "PRESET_4": { cat: "HIMBAUAN", text: "Gunakan Masker & Tetap Menjaga Ketertiban serta Kebersihan di Ruang Tunggu Pelayanan." }
+        };
+
+        const BGM_URLS = {
+            "video1": "video_1.mp4",
+            "lofi": "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf756.mp3?filename=lofi-study-112191.mp3",
+            "classic": "https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c3c3a44d.mp3?filename=gentle-piano-ambient-10652.mp3"
+        };
+
+        // --- AUTO FULLSCREEN ---
+        let hasTriedAutoFullscreen = false;
+        function triggerAutoFullscreenOnTV() {
+            if (hasTriedAutoFullscreen) return;
+            hasTriedAutoFullscreen = true;
+            
+            if (!document.fullscreenElement) {
+                const elem = document.documentElement;
+                if (elem.requestFullscreen) {
+                    elem.requestFullscreen().catch(() => {});
+                } else if (elem.webkitRequestFullscreen) {
+                    elem.webkitRequestFullscreen();
+                }
+            }
+        }
+
+        // --- STORAGE & SYNC ---
+        function saveDataAndBroadcast() {
+            try {
+                localStorage.setItem('sipalayan_signage_state_v7', JSON.stringify(state));
+            } catch (e) {
+                console.warn("Storage penuh:", e);
+            }
+            if (syncChannel) {
+                syncChannel.postMessage({ type: 'STATE_UPDATE', payload: state });
+            }
+        }
+
+        function loadSavedState() {
+            const saved = localStorage.getItem('sipalayan_signage_state_v7');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    state = { 
+                        ...state, 
+                        ...parsed, 
+                        staff: { ...PATENTED_STAFF_DEFAULT, ...(parsed.staff || {}) },
+                        extraStaff: parsed.extraStaff || state.extraStaff,
+                        isAdminLoggedIn: false 
+                    };
+                } catch(e) { console.error(e); }
+            }
+        }
+
+        if (syncChannel) {
+            syncChannel.onmessage = (event) => {
+                if (event.data && event.data.type === 'STATE_UPDATE') {
+                    state = { ...state, ...event.data.payload, isAdminLoggedIn: state.isAdminLoggedIn };
+                    applyStateToTV();
+                } else if (event.data && event.data.type === 'PLAY_SURAT_SELESAI') {
+                    playSuratSelesaiChime(event.data.namaPemohon || "", false);
+                } else if (event.data && event.data.type === 'PLAY_BERKAS_KURANG') {
+                    playBerkasKurangChime(event.data.namaPemohon || "", false);
+                }
+            };
+        }
+
+        setInterval(() => {
+            const saved = localStorage.getItem('sipalayan_signage_state_v7');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (JSON.stringify(parsed.messages) !== JSON.stringify(state.messages) || 
+                        JSON.stringify(parsed.images) !== JSON.stringify(state.images) ||
+                        JSON.stringify(parsed.staff) !== JSON.stringify(state.staff) ||
+                        JSON.stringify(parsed.extraStaff) !== JSON.stringify(state.extraStaff) ||
+                        parsed.mediaMode !== state.mediaMode ||
+                        parsed.videoUrl !== state.videoUrl ||
+                        parsed.bgmPlaying !== state.bgmPlaying) {
+                        state = { ...state, ...parsed, isAdminLoggedIn: state.isAdminLoggedIn };
+                        applyStateToTV();
+                    }
+                } catch(e) {}
+            }
+        }, 2000);
+
+        // --- DIGITAL CLOCK ---
+        function updateClock() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('digital-clock').innerText = `${h}:${m}:${s}`;
+
+            const days = ['MINGGU', 'SENIN', 'SELASA', 'RABU', 'KAMIS', 'JUMAT', 'SABTU'];
+            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            
+            document.getElementById('date-day-text').innerText = days[now.getDay()];
+            document.getElementById('date-full-text').innerText = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // --- TRIGGER QUICK PANGGIL (SURAT SELESAI) ---
+        function triggerQuickPanggilSurat() {
+            const inputNama = document.getElementById('quick-nama-surat');
+            const nama = inputNama.value.trim();
+            playSuratSelesaiChime(nama);
+            inputNama.value = '';
+        }
+
+        // --- TRIGGER QUICK PANGGIL (BERKAS KURANG) ---
+        function triggerQuickPanggilBerkas() {
+            const inputNama = document.getElementById('quick-nama-berkas');
+            const nama = inputNama.value.trim();
+            playBerkasKurangChime(nama);
+            inputNama.value = '';
+        }
+
+        // --- AUDIO CHIME & SPEECH (SURAT SELESAI) ---
+        function playSuratSelesaiChime(namaPemohon = "", broadcast = true) {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    const ctx = new AudioContext();
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, index) => {
+                        setTimeout(() => {
+                            const osc = ctx.createOscillator();
+                            const gain = ctx.createGain();
+                            osc.type = 'sine';
+                            osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                            gain.gain.setValueAtTime(0.25, ctx.currentTime);
+                            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
+                            osc.connect(gain);
+                            gain.connect(ctx.destination);
+                            osc.start();
+                            osc.stop(ctx.currentTime + 0.8);
+                        }, index * 180);
+                    });
+                }
+
+                setTimeout(() => {
+                    if ('speechSynthesis' in window) {
+                        window.speechSynthesis.cancel();
+                        let teksPanggilan = "Perhatian. Pembuatan surat telah selesai. Silakan mengambil dokumen surat di loket pelayanan.";
+                        
+                        if (namaPemohon) {
+                            teksPanggilan = `Perhatian. Pembuatan surat atas nama ${namaPemohon} telah selesai. Silakan mengambil dokumen surat di loket pelayanan.`;
+                        }
+
+                        const utterance = new SpeechSynthesisUtterance(teksPanggilan);
+                        utterance.lang = 'id-ID';
+                        utterance.rate = 0.90;
+                        utterance.pitch = 1.0;
+                        window.speechSynthesis.speak(utterance);
+                    }
+                }, 900);
+
+                if (broadcast && syncChannel) {
+                    syncChannel.postMessage({ type: 'PLAY_SURAT_SELESAI', namaPemohon: namaPemohon });
+                }
+            } catch (e) {
+                console.log("Audio speech error: ", e);
+            }
+        }
+
+        // --- AUDIO CHIME & SPEECH (BERKAS KURANG) ---
+        function playBerkasKurangChime(namaPemohon = "", broadcast = true) {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    const ctx = new AudioContext();
+                    const notes = [440.00, 349.23, 440.00, 523.25];
+                    notes.forEach((freq, index) => {
+                        setTimeout(() => {
+                            const osc = ctx.createOscillator();
+                            const gain = ctx.createGain();
+                            osc.type = 'triangle';
+                            osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                            gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
+                            osc.connect(gain);
+                            gain.connect(ctx.destination);
+                            osc.start();
+                            osc.stop(ctx.currentTime + 0.7);
+                        }, index * 200);
+                    });
+                }
+
+                setTimeout(() => {
+                    if ('speechSynthesis' in window) {
+                        window.speechSynthesis.cancel();
+                        let teksPanggilan = "Perhatian. Mohon kepada pemohon untuk menghadap petugas loket karena ada kekurangan atau kesalahan berkas persyaratan.";
+                        
+                        if (namaPemohon) {
+                            teksPanggilan = `Perhatian. Kepada pemohon atas nama ${namaPemohon}, mohon segera menghadap petugas loket pelayanan karena terdapat kekurangan atau kesalahan berkas.`;
+                        }
+
+                        const utterance = new SpeechSynthesisUtterance(teksPanggilan);
+                        utterance.lang = 'id-ID';
+                        utterance.rate = 0.90;
+                        utterance.pitch = 1.0;
+                        window.speechSynthesis.speak(utterance);
+                    }
+                }, 1000);
+
+                if (broadcast && syncChannel) {
+                    syncChannel.postMessage({ type: 'PLAY_BERKAS_KURANG', namaPemohon: namaPemohon });
+                }
+            } catch (e) {
+                console.log("Audio speech berkas error: ", e);
+            }
+        }
+
+        // --- BGM LOGIC ---
+        function updateBGMPlayerState() {
+            const audio = document.getElementById('bgm-audio-player');
+            const playText = document.getElementById('bgm-play-text');
+            const playIcon = document.getElementById('bgm-play-icon');
+            
+            let audioSource = state.bgmCustomUrl ? state.bgmCustomUrl : (BGM_URLS[state.bgmTrack] || "video_1.mp4");
+            
+            if (audio.src !== audioSource) {
+                audio.src = audioSource;
+            }
+            audio.volume = state.bgmVolume / 100;
+            const volSlider = document.getElementById('bgm-volume-slider');
+            const volLabel = document.getElementById('bgm-volume-label');
+            if(volSlider) volSlider.value = state.bgmVolume;
+            if(volLabel) volLabel.innerText = `${state.bgmVolume}%`;
+
+            if (state.bgmPlaying) {
+                audio.play().catch(err => console.log("Autoplay audio blocked by browser:", err));
+                if(playText) playText.innerText = "Matikan Musik";
+                if(playIcon) playIcon.className = "fa-solid fa-pause";
+            } else {
+                audio.pause();
+                if(playText) playText.innerText = "Putar Musik";
+                if(playIcon) playIcon.className = "fa-solid fa-play";
+            }
+
+            const btnV1 = document.getElementById('bgm-track-video1');
+            const lofiBtn = document.getElementById('bgm-track-lofi');
+            const classicBtn = document.getElementById('bgm-track-classic');
+            
+            if(btnV1) btnV1.className = state.bgmTrack === 'video1' && !state.bgmCustomUrl ? "p-3 rounded-xl border border-amber-500 bg-amber-600/20 text-left transition" : "p-3 rounded-xl border border-slate-700 bg-slate-800 text-left transition";
+            if(lofiBtn) lofiBtn.className = state.bgmTrack === 'lofi' && !state.bgmCustomUrl ? "p-3 rounded-xl border border-blue-500 bg-blue-600/20 text-left transition" : "p-3 rounded-xl border border-slate-700 bg-slate-800 text-left transition";
+            if(classicBtn) classicBtn.className = state.bgmTrack === 'classic' && !state.bgmCustomUrl ? "p-3 rounded-xl border border-blue-500 bg-blue-600/20 text-left transition" : "p-3 rounded-xl border border-slate-700 bg-slate-800 text-left transition";
+            
+            const customInput = document.getElementById('bgm-custom-url');
+            if(customInput && state.bgmCustomUrl) customInput.value = state.bgmCustomUrl;
+        }
+
+        function toggleBGMPlay() {
+            state.bgmPlaying = !state.bgmPlaying;
+            saveDataAndBroadcast();
+            updateBGMPlayerState();
+        }
+
+        function selectBGMTrack(trackKey) {
+            state.bgmTrack = trackKey;
+            state.bgmCustomUrl = "";
+            state.bgmPlaying = true;
+            saveDataAndBroadcast();
+            updateBGMPlayerState();
+        }
+
+        function applyCustomBGM() {
+            const customUrl = document.getElementById('bgm-custom-url').value.trim();
+            if (!customUrl) return;
+            state.bgmCustomUrl = customUrl;
+            state.bgmPlaying = true;
+            saveDataAndBroadcast();
+            updateBGMPlayerState();
+            alert("Musik latar kustom berhasil diterapkan!");
+        }
+
+        function changeBGMVolume(val) {
+            state.bgmVolume = val;
+            saveDataAndBroadcast();
+            const audio = document.getElementById('bgm-audio-player');
+            audio.volume = val / 100;
+            const volLabel = document.getElementById('bgm-volume-label');
+            if(volLabel) volLabel.innerText = `${val}%`;
+        }
+
+        // --- STAFF & PETUGAS RENDERING ---
+        function renderStaffToTV() {
+            if (!state.staff) return;
+
+            document.getElementById('display-kasi-name').innerText = state.staff.kasiName;
+            document.getElementById('display-kasi-role').innerText = state.staff.kasiRole;
+            document.getElementById('display-kasi-photo').src = state.staff.kasiPhoto;
+
+            const staffGrid = document.getElementById('display-staff-grid');
+            let staffHtml = `
+                <!-- Petugas 1 -->
+                <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-2 flex flex-col items-center text-center relative">
+                    <div class="relative mb-1.5">
+                        <img src="${state.staff.petugas1Photo}" alt="Foto Petugas 1" class="w-12 h-12 rounded-full object-cover border-2 border-blue-400 shadow-md bg-slate-700">
+                        <span class="absolute bottom-0 right-0 px-1 py-0.2 bg-blue-600 text-[8px] font-black text-white rounded-md border border-slate-900">L1</span>
+                    </div>
+                    <h4 class="text-[11px] font-extrabold text-white uppercase leading-tight line-clamp-2">${state.staff.petugas1Name}</h4>
+                    <span class="text-[9px] text-blue-300 mt-0.5">${state.staff.petugas1Role}</span>
+                </div>
+
+                <!-- Petugas 2 -->
+                <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-2 flex flex-col items-center text-center relative">
+                    <div class="relative mb-1.5">
+                        <img src="${state.staff.petugas2Photo}" alt="Foto Petugas 2" class="w-12 h-12 rounded-full object-cover border-2 border-emerald-400 shadow-md bg-slate-700">
+                        <span class="absolute bottom-0 right-0 px-1 py-0.2 bg-emerald-600 text-[8px] font-black text-white rounded-md border border-slate-900">L2</span>
+                    </div>
+                    <h4 class="text-[11px] font-extrabold text-white uppercase leading-tight line-clamp-2">${state.staff.petugas2Name}</h4>
+                    <span class="text-[9px] text-emerald-300 mt-0.5">${state.staff.petugas2Role}</span>
+                </div>
+            `;
+
+            if (state.extraStaff && state.extraStaff.length > 0) {
+                state.extraStaff.forEach((ext, idx) => {
+                    staffHtml += `
+                        <div class="bg-slate-800/80 border border-indigo-500/30 rounded-xl p-2 flex flex-col items-center text-center relative">
+                            <div class="relative mb-1.5">
+                                <img src="${ext.photo}" alt="Foto ${ext.name}" class="w-12 h-12 rounded-full object-cover border-2 border-indigo-400 shadow-md bg-slate-700">
+                                <span class="absolute bottom-0 right-0 px-1 py-0.2 bg-indigo-600 text-[8px] font-black text-white rounded-md border border-slate-900">EXT</span>
+                            </div>
+                            <h4 class="text-[11px] font-extrabold text-white uppercase leading-tight line-clamp-2">${ext.name}</h4>
+                            <span class="text-[9px] text-indigo-300 mt-0.5">${ext.role}</span>
+                        </div>
+                    `;
+                });
+            }
+
+            staffGrid.innerHTML = staffHtml;
+
+            const inputKasiName = document.getElementById('input-kasi-name');
+            if (inputKasiName) {
+                inputKasiName.value = state.staff.kasiName;
+                document.getElementById('input-kasi-role').value = state.staff.kasiRole;
+                document.getElementById('admin-preview-kasi').src = state.staff.kasiPhoto;
+
+                document.getElementById('input-petugas1-name').value = state.staff.petugas1Name;
+                document.getElementById('input-petugas1-role').value = state.staff.petugas1Role;
+                document.getElementById('admin-preview-petugas1').src = state.staff.petugas1Photo;
+
+                document.getElementById('input-petugas2-name').value = state.staff.petugas2Name;
+                document.getElementById('input-petugas2-role').value = state.staff.petugas2Role;
+                document.getElementById('admin-preview-petugas2').src = state.staff.petugas2Photo;
+
+                renderExtraStaffAdminList();
+            }
+        }
+
+        function updateStaffData() {
+            state.staff.kasiName = document.getElementById('input-kasi-name').value;
+            state.staff.kasiRole = document.getElementById('input-kasi-role').value;
+
+            state.staff.petugas1Name = document.getElementById('input-petugas1-name').value;
+            state.staff.petugas1Role = document.getElementById('input-petugas1-role').value;
+
+            state.staff.petugas2Name = document.getElementById('input-petugas2-name').value;
+            state.staff.petugas2Role = document.getElementById('input-petugas2-role').value;
+
+            saveDataAndBroadcast();
+            renderStaffToTV();
+        }
+
+        function handleStaffPhotoUpload(event, targetKey) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxSize = 300;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > maxSize) {
+                            height *= maxSize / width;
+                            width = maxSize;
+                        }
+                    } else {
+                        if (height > maxSize) {
+                            width *= maxSize / height;
+                            height = maxSize;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+                    if (targetKey === 'kasi') state.staff.kasiPhoto = compressedDataUrl;
+                    if (targetKey === 'petugas1') state.staff.petugas1Photo = compressedDataUrl;
+                    if (targetKey === 'petugas2') state.staff.petugas2Photo = compressedDataUrl;
+
+                    saveDataAndBroadcast();
+                    renderStaffToTV();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleAddNewExtraStaff(e) {
+            e.preventDefault();
+            const name = document.getElementById('input-extra-name').value.trim();
+            const role = document.getElementById('input-extra-role').value.trim();
+            if (!name || !role) return;
+
+            const newExtra = {
+                id: Date.now(),
+                name: name,
+                role: role,
+                photo: `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=6366f1&color=fff&size=200&bold=true`
+            };
+
+            if (!state.extraStaff) state.extraStaff = [];
+            state.extraStaff.push(newExtra);
+
+            document.getElementById('input-extra-name').value = '';
+            document.getElementById('input-extra-role').value = '';
+
+            saveDataAndBroadcast();
+            renderStaffToTV();
+            alert(`Petugas tambahan "${name}" berhasil ditambahkan!`);
+        }
+
+        function deleteExtraStaff(id) {
+            state.extraStaff = state.extraStaff.filter(s => s.id !== id);
+            saveDataAndBroadcast();
+            renderStaffToTV();
+        }
+
+        function renderExtraStaffAdminList() {
+            const container = document.getElementById('extra-staff-list-container');
+            if (!container) return;
+
+            if (!state.extraStaff || state.extraStaff.length === 0) {
+                container.innerHTML = `<p class="text-xs text-gray-500 italic">Belum ada petugas tambahan.</p>`;
+                return;
+            }
+
+            container.innerHTML = state.extraStaff.map(ext => `
+                <div class="bg-slate-900 border border-slate-700 rounded-xl p-2.5 flex items-center justify-between gap-3">
+                    <div class="flex items-center space-x-3">
+                        <img src="${ext.photo}" class="w-10 h-10 rounded-full object-cover border border-indigo-400">
+                        <div>
+                            <h5 class="text-xs font-extrabold text-white uppercase">${ext.name}</h5>
+                            <span class="text-[10px] text-indigo-300">${ext.role}</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="deleteExtraStaff(${ext.id})" class="p-1.5 bg-red-500/20 text-red-400 hover:bg-red-500 hover:text-white rounded-lg text-xs transition">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        function resetToPatentedStaff() {
+            state.staff = { ...PATENTED_STAFF_DEFAULT };
+            saveDataAndBroadcast();
+            renderStaffToTV();
+            alert("Data pejabat & petugas utama berhasil dikembalikan ke default!");
+        }
+
+        // --- RENDER TV DISPLAY ---
+        function applyStateToTV() {
+            document.getElementById('text-instansi').innerText = state.instansiName;
+            document.getElementById('text-sub-instansi').innerText = state.instansiSub;
+            document.getElementById('input-instansi-name').value = state.instansiName;
+            document.getElementById('input-instansi-sub').value = state.instansiSub;
+            document.getElementById('display-section').style.backgroundColor = state.bgColor;
+
+            document.documentElement.style.setProperty('--marquee-duration', `${state.speedSec}s`);
+            document.getElementById('speed-label').innerText = `${state.speedSec} Detik`;
+            document.getElementById('carousel-interval-label').innerText = `${state.carouselIntervalSec} Detik`;
+
+            const fitSelect = document.getElementById('image-fit-mode');
+            if(fitSelect) fitSelect.value = state.imageFitMode || "object-contain";
+
+            renderStaffToTV();
+            renderMarqueeContent();
+            renderMediaContent();
+            updateBGMPlayerState();
+            updateAdminMediaUIState();
+        }
+
+        function renderMarqueeContent() {
+            const track = document.getElementById('marquee-track');
+            const activeMsgs = state.messages.filter(m => m.active);
+
+            if (activeMsgs.length === 0) {
+                track.innerHTML = `<span class="text-gray-400 font-medium px-4">-- Belum ada pengumuman aktif --</span>`;
+                return;
+            }
+
+            let htmlItems = activeMsgs.map(msg => {
+                let badgeBg = "bg-blue-600";
+                if (msg.category === "PENTING") badgeBg = "bg-red-600";
+                if (msg.category === "JAM LAYANAN") badgeBg = "bg-amber-600";
+                if (msg.category === "BEBAS PUNGLI") badgeBg = "bg-emerald-600";
+
+                return `
+                    <div class="inline-flex items-center space-x-3 px-8">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-black text-white uppercase shadow ${badgeBg}">
+                            ${msg.category}
+                        </span>
+                        <span class="${state.textSizeClass} glow-effect" style="color: ${state.textColor}">
+                            ${msg.text}
+                        </span>
+                        <span class="text-blue-400/60 mx-4 text-xl">✦</span>
+                    </div>
+                `;
+            }).join("");
+
+            track.innerHTML = htmlItems + htmlItems;
+        }
+
+        function renderMediaContent() {
+            const container = document.getElementById('media-player-container');
+            const dotsContainer = document.getElementById('carousel-dots');
+            const badgeLabel = document.getElementById('media-mode-badge-label');
+
+            if (state.mediaMode === 'video') {
+                dotsContainer.innerHTML = '';
+                badgeLabel.innerText = "SAMSUNG TV 32\" - VIDEO PLAYER";
+
+                if (!state.videoUrl) {
+                    container.innerHTML = `
+                        <div class="text-center p-8 text-gray-400">
+                            <i class="fa-solid fa-video text-4xl mb-2 text-slate-600"></i>
+                            <p class="text-xs">Belum ada video yang dipasang.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                if (state.videoUrl.includes('youtube.com') || state.videoUrl.includes('youtu.be')) {
+                    let embedUrl = state.videoUrl;
+                    if (embedUrl.includes('watch?v=')) {
+                        embedUrl = embedUrl.replace('watch?v=', 'embed/') + '?autoplay=1&mute=0&loop=1';
+                    } else if (embedUrl.includes('youtu.be/')) {
+                        embedUrl = embedUrl.replace('youtu.be/', 'www.youtube.com/embed/') + '?autoplay=1&mute=0&loop=1';
+                    }
+                    container.innerHTML = `<iframe src="${embedUrl}" class="w-full h-full border-0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+                } else {
+                    container.innerHTML = `<video src="${state.videoUrl}" class="w-full h-full object-contain" autoplay muted loop controls></video>`;
+                }
+
+            } else {
+                badgeLabel.innerText = "SAMSUNG TV 32\" - DISPLAY SYNC";
+
+                if (state.images.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center p-8 text-gray-400">
+                            <i class="fa-solid fa-image text-4xl mb-2 text-slate-600"></i>
+                            <p class="text-xs">Belum ada slide gambar.</p>
+                        </div>
+                    `;
+                    dotsContainer.innerHTML = '';
+                    return;
+                }
+
+                if (state.currentImageIndex >= state.images.length) {
+                    state.currentImageIndex = 0;
+                }
+
+                const currentImg = state.images[state.currentImageIndex];
+                const fitClass = state.imageFitMode || "object-contain";
+
+                container.innerHTML = `
+                    <div class="absolute inset-0 bg-cover bg-center opacity-25 filter blur-lg scale-110" style="background-image: url('${currentImg.url}');"></div>
+                    <img src="${currentImg.url}" alt="Slide Foto TV" class="relative z-10 w-full h-full ${fitClass} slide-fade shadow-2xl">
+                `;
+
+                dotsContainer.innerHTML = state.images.map((_, idx) => `
+                    <span class="w-2.5 h-2.5 rounded-full transition-all ${idx === state.currentImageIndex ? 'bg-blue-400 w-6' : 'bg-white/40'}"></span>
+                `).join("");
+            }
+        }
+
+        function startCarouselLoop() {
+            if (carouselTimer) clearInterval(carouselTimer);
+            carouselTimer = setInterval(() => {
+                if (state.mediaMode === 'image' && state.images.length > 0) {
+                    state.currentImageIndex = (state.currentImageIndex + 1) % state.images.length;
+                    renderMediaContent();
+                }
+            }, state.carouselIntervalSec * 1000);
+        }
+
+        function setMediaMode(mode) {
+            state.mediaMode = mode;
+            saveDataAndBroadcast();
+            applyStateToTV();
+            updateAdminMediaUIState();
+        }
+
+        function setVideoSourceFile(fileName) {
+            state.videoUrl = fileName;
+            saveDataAndBroadcast();
+            applyStateToTV();
+            alert(`Video utama TV diatur ke ${fileName}!`);
+        }
+
+        function updateAdminMediaUIState() {
+            const btnImg = document.getElementById('btn-mode-image');
+            const btnVid = document.getElementById('btn-mode-video');
+            const vidBox = document.getElementById('video-settings-box');
+            const imgBox = document.getElementById('image-settings-box');
+            const imgListCard = document.getElementById('image-list-card');
+
+            if (state.mediaMode === 'video') {
+                btnVid.className = "p-3.5 rounded-xl border font-bold text-xs flex items-center justify-center gap-2 transition bg-blue-600 text-white border-blue-500 shadow-lg";
+                btnImg.className = "p-3.5 rounded-xl border font-bold text-xs flex items-center justify-center gap-2 transition bg-slate-800 text-gray-300 border-slate-700";
+                vidBox.classList.remove('hidden');
+                imgBox.classList.add('hidden');
+                imgListCard.classList.add('hidden');
+            } else {
+                btnImg.className = "p-3.5 rounded-xl border font-bold text-xs flex items-center justify-center gap-2 transition bg-blue-600 text-white border-blue-500 shadow-lg";
+                btnVid.className = "p-3.5 rounded-xl border font-bold text-xs flex items-center justify-center gap-2 transition bg-slate-800 text-gray-300 border-slate-700";
+                vidBox.classList.add('hidden');
+                imgBox.classList.remove('hidden');
+                imgListCard.classList.remove('hidden');
+            }
+        }
+
+        function handleVideoUrlSubmit(e) {
+            e.preventDefault();
+            const url = document.getElementById('video-url-input').value.trim();
+            if (!url) return;
+            state.videoUrl = url;
+            saveDataAndBroadcast();
+            applyStateToTV();
+            document.getElementById('video-url-input').value = '';
+            alert("URL/File Video berhasil disimpan!");
+        }
+
+        function changeImageFitMode(val) {
+            state.imageFitMode = val;
+            saveDataAndBroadcast();
+            applyStateToTV();
+        }
+
+        // --- ADMIN LOGIN ---
+        function handleAdminButtonClick() {
+            if (state.isAdminLoggedIn) {
+                document.getElementById('control-panel').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                openLoginModal();
+            }
+        }
+
+        function openLoginModal() {
+            document.getElementById('login-modal').classList.remove('hidden');
+        }
+        function closeLoginModal() {
+            document.getElementById('login-modal').classList.add('hidden');
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-username').value;
+            const p = document.getElementById('login-password').value;
+
+            if (u === state.adminUser && p === state.adminPass) {
+                state.isAdminLoggedIn = true;
+                closeLoginModal();
+                updateAdminUIState();
+                renderAdminControlLists();
+                renderStaffToTV();
+                document.getElementById('change-username').value = state.adminUser;
+                document.getElementById('control-panel').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                document.getElementById('login-error-msg').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            state.isAdminLoggedIn = false;
+            updateAdminUIState();
+        }
+
+        function updateAdminUIState() {
+            const panel = document.getElementById('control-panel');
+            const btnLabel = document.getElementById('admin-btn-label');
+            const sessionInd = document.getElementById('admin-session-indicator');
+
+            if (state.isAdminLoggedIn) {
+                panel.classList.remove('hidden');
+                btnLabel.innerText = "Buka Panel Admin";
+                sessionInd.innerHTML = `<span class="text-blue-400 font-bold"><i class="fa-solid fa-user-check"></i> Admin Active</span>`;
+            } else {
+                panel.classList.add('hidden');
+                btnLabel.innerText = "Login Admin";
+                sessionInd.innerHTML = `<span class="text-gray-500">Mode Layar TV</span>`;
+            }
+        }
+
+        function switchAdminTab(tabName) {
+            const tabs = ['text', 'staff', 'media', 'music', 'account'];
+            
+            tabs.forEach(t => {
+                const content = document.getElementById(`tab-content-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tabName) {
+                    content.classList.remove('hidden');
+                    btn.className = "py-2.5 px-3.5 font-bold text-sm border-b-2 border-blue-500 text-blue-400 flex items-center gap-2 shrink-0";
+                } else {
+                    content.classList.add('hidden');
+                    btn.className = "py-2.5 px-3.5 font-bold text-sm border-b-2 border-transparent text-gray-400 hover:text-white flex items-center gap-2 shrink-0";
+                }
+            });
+        }
+
+        function handleUpdateAdminCredentials(e) {
+            e.preventDefault();
+            const newU = document.getElementById('change-username').value.trim();
+            const newP = document.getElementById('change-password').value;
+            const confirmP = document.getElementById('change-password-confirm').value;
+            const msgBox = document.getElementById('change-account-msg');
+
+            if (newP !== confirmP) {
+                msgBox.className = "text-xs py-2 px-3 rounded-lg text-center bg-red-950/80 text-red-300 border border-red-500/30";
+                msgBox.innerText = "Password baru & konfirmasi password tidak cocok!";
+                msgBox.classList.add('hidden');
+                return;
+            }
+
+            state.adminUser = newU;
+            state.adminPass = newP;
+            saveDataAndBroadcast();
+
+            msgBox.className = "text-xs py-2 px-3 rounded-lg text-center bg-emerald-950/80 text-emerald-300 border border-emerald-500/30";
+            msgBox.innerText = "Berhasil! Username & Password Admin berhasil diperbarui.";
+            msgBox.classList.remove('hidden');
+
+            document.getElementById('change-password').value = '';
+            document.getElementById('change-password-confirm').value = '';
+
+            setTimeout(() => { msgBox.classList.add('hidden'); }, 4000);
+        }
+
+        function handleAddNewMessage(e) {
+            e.preventDefault();
+            const cat = document.getElementById('input-category').value;
+            const text = document.getElementById('input-message-text').value.trim();
+            const playBell = document.getElementById('input-play-bell').checked;
+
+            if (!text) return;
+
+            state.messages.push({
+                id: Date.now(),
+                category: cat,
+                text: text,
+                active: true
+            });
+
+            document.getElementById('input-message-text').value = '';
+
+            if (playBell) {
+                playSuratSelesaiChime();
+            }
+
+            saveDataAndBroadcast();
+            applyStateToTV();
+            renderAdminControlLists();
+        }
+
+        function applyPresetMessage(key) {
+            if (!key || !PRESET_MESSAGES[key]) return;
+            document.getElementById('input-category').value = PRESET_MESSAGES[key].cat;
+            document.getElementById('input-message-text').value = PRESET_MESSAGES[key].text;
+        }
+
+        function toggleMessage(id) {
+            state.messages = state.messages.map(m => m.id === id ? { ...m, active: !m.active } : m);
+            saveDataAndBroadcast();
+            applyStateToTV();
+            renderAdminControlLists();
+        }
+
+        function deleteMessage(id) {
+            state.messages = state.messages.filter(m => m.id !== id);
+            saveDataAndBroadcast();
+            applyStateToTV();
+            renderAdminControlLists();
+        }
+
+        function handleFileUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                state.images.push({
+                    id: Date.now(),
+                    url: event.target.result,
+                    title: file.name
+                });
+                saveDataAndBroadcast();
+                applyStateToTV();
+                renderAdminControlLists();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleAddImageUrl(e) {
+            e.preventDefault();
+            const url = document.getElementById('image-url-input').value.trim();
+            if (!url) return;
+
+            state.images.push({
+                id: Date.now(),
+                url: url,
+                title: "URL Banner"
+            });
+
+            document.getElementById('image-url-input').value = '';
+            saveDataAndBroadcast();
+            applyStateToTV();
+            renderAdminControlLists();
+        }
+
+        function deleteImage(id) {
+            state.images = state.images.filter(img => img.id !== id);
+            saveDataAndBroadcast();
+            applyStateToTV();
+            renderAdminControlLists();
+        }
+
+        function renderAdminControlLists() {
+            const msgContainer = document.getElementById('messages-list-container');
+            document.getElementById('message-count-badge').innerText = `${state.messages.length} Teks`;
+
+            msgContainer.innerHTML = state.messages.map(msg => `
+                <div class="bg-slate-800/80 border ${msg.active ? 'border-slate-700' : 'border-red-950/40 opacity-50'} rounded-xl p-3 flex items-center justify-between gap-3">
+                    <div class="flex items-center space-x-3 overflow-hidden">
+                        <span class="px-2 py-0.5 bg-slate-900 text-blue-400 font-bold text-[10px] rounded uppercase shrink-0">${msg.category}</span>
+                        <p class="text-xs text-gray-200 truncate">${msg.text}</p>
+                    </div>
+                    <div class="flex items-center space-x-2 shrink-0">
+                        <button onclick="toggleMessage(${msg.id})" class="p-1.5 rounded-lg text-xs font-semibold ${msg.active ? 'bg-emerald-500/20 text-emerald-400' : 'bg-gray-700 text-gray-400'}">
+                            <i class="fa-solid ${msg.active ? 'fa-eye' : 'fa-eye-slash'}"></i>
+                        </button>
+                        <button onclick="deleteMessage(${msg.id})" class="p-1.5 bg-red-500/20 text-red-400 rounded-lg text-xs hover:bg-red-500 hover:text-white transition">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+
+            const imgContainer = document.getElementById('image-slides-list');
+            if (state.images.length === 0) {
+                imgContainer.innerHTML = `<p class="col-span-full text-xs text-gray-500 text-center py-4">Belum ada slide gambar.</p>`;
+            } else {
+                imgContainer.innerHTML = state.images.map(img => `
+                    <div class="relative group bg-slate-800 rounded-xl overflow-hidden border border-slate-700 h-24">
+                        <img src="${img.url}" class="w-full h-full object-contain bg-black/50">
+                        <button onclick="deleteImage(${img.id})" class="absolute top-2 right-2 p-1.5 bg-red-600 text-white rounded-lg text-xs shadow opacity-90 hover:opacity-100 transition">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `).join("");
+            }
+
+            renderExtraStaffAdminList();
+        }
+
+        function changeMarqueeSpeed(val) {
+            state.speedSec = val;
+            saveDataAndBroadcast();
+            applyStateToTV();
+        }
+
+        function changeCarouselInterval(val) {
+            state.carouselIntervalSec = val;
+            saveDataAndBroadcast();
+            applyStateToTV();
+            startCarouselLoop();
+        }
+
+        function setBgColor(hex) {
+            state.bgColor = hex;
+            saveDataAndBroadcast();
+            applyStateToTV();
+        }
+
+        function setTextColor(hex) {
+            state.textColor = hex;
+            saveDataAndBroadcast();
+            applyStateToTV();
+        }
+
+        function setTextSize(val) {
+            state.textSizeClass = val;
+            saveDataAndBroadcast();
+            applyStateToTV();
+        }
+
+        function updateInstansiHeader() {
+            state.instansiName = document.getElementById('input-instansi-name').value;
+            state.instansiSub = document.getElementById('input-instansi-sub').value;
+            saveDataAndBroadcast();
+            applyStateToTV();
+        }
+
+        function toggleFullscreenTV() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().then(() => {
+                    document.getElementById('control-panel').classList.add('hidden');
+                    document.getElementById('tv-controls-bar').classList.add('hidden');
+                    document.getElementById('main-footer').classList.add('hidden');
+                    
+                    state.bgmPlaying = true;
+                    saveDataAndBroadcast();
+                    updateBGMPlayerState();
+                }).catch(err => alert("Gagal fullscreen: " + err.message));
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+            if (!document.fullscreenElement) {
+                updateAdminUIState();
+                document.getElementById('tv-controls-bar').classList.remove('hidden');
+                document.getElementById('main-footer').classList.remove('hidden');
+                
+                state.bgmPlaying = false;
+                saveDataAndBroadcast();
+                updateBGMPlayerState();
+            } else {
+                state.bgmPlaying = true;
+                saveDataAndBannerState();
+                updateBGMPlayerState();
+            }
+        });
+
+        window.onload = function() {
+            loadSavedState();
+            applyStateToTV();
+            startCarouselLoop();
+            updateAdminUIState();
+            
+            setTimeout(() => {
+                triggerAutoFullscreenOnTV();
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
